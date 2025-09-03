@@ -12,7 +12,6 @@ public abstract class Unidad implements Atacante, Daniable {
     }
 
     public void equiparEscudo(Escudo nuevo) {
-   
     this.escudo =java.util.Optional.ofNullable(nuevo).orElse(Escudo.sinReduccion());
 }
 
@@ -27,7 +26,6 @@ public abstract class Unidad implements Atacante, Daniable {
         return vida.sigueVivo();
     }
 
-    // --- Atacante (sobrecargas) ---
     @Override
     public final void disparar(Daniable objetivo) {
         objetivo.recibirDanio(danioBase());

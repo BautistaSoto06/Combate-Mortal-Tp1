@@ -8,8 +8,8 @@ final class Vida {
     }
 
     void reducir(double danio) {
-        // ÚNICO if: ignora daños nulos/negativos para evitar sumar vida por error
-        if (danio <= 0) return;
+       
+        if (danio <= 0) return; // Ingnora daños negativos
         this.valor -= danio;
     }
 

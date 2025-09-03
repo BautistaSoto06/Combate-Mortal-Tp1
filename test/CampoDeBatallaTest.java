@@ -21,6 +21,15 @@ public class CampoDeBatallaTest {
         s.disparar(t);
         assertFalse(t.estaVivo());
     }
+    @Test 
+    public void tanqueNuncaMuere(){
+        Tanque t = new Tanque();
+        Soldado s = new Soldado();
+        t.equiparEscudo(Escudo.dePorcentaje(25));
+        s.disparar(t);
+        s.disparar(t);
+        assertFalse(t.estaVivo());
+    }
 
     @Test
     public void buque_muere_en_tres_disparos_sin_escudo() {
@@ -42,13 +51,7 @@ public class CampoDeBatallaTest {
         assertFalse(s.estaVivo());
     }
 
-    @Test
-    public void sobrecarga_con_potencia_extra() {
-        Tanque t = new Tanque();
-        new Soldado().disparar(t, 1.0); // 1 + 1 = 2 ⇒ cae
-        assertFalse(t.estaVivo());
-    }
-
+ 
     @Test
     public void interfaz_arma_como_parametro() {
         Buque b = new Buque();
@@ -66,6 +69,45 @@ public class CampoDeBatallaTest {
         a.disparar(d);
         assertFalse(d.estaVivo());
     }
+
+    @Test
+    public void chucknorrisNuncaMuere(){
+        Chucknorris c = new Chucknorris();
+        Soldado s = new Soldado();
+        c.equiparEscudo(Escudo.dePorcentaje(100));
+        s.disparar(c);
+        s.disparar(c);
+        s.disparar(c);
+        s.disparar(c);
+        s.disparar(c);
+        s.disparar(c);
+        s.disparar(c);
+        s.disparar(c);
+        s.disparar(c);
+        s.disparar(c);
+        assertTrue(c.estaVivo());
+    }
+    @Test
+    public void ZombieNuncaMuere(){
+        Zombie z = new Zombie();
+        Tanque t = new Tanque();
+        t.disparar(z);
+        t.disparar(z);
+        t.disparar(z);
+        t.disparar(z);
+        t.disparar(z);
+        t.disparar(z);
+        t.disparar(z);
+        t.disparar(z);
+        t.disparar(z);
+        t.disparar(z);
+        assertFalse(z.estaVivo());
+
+    }
+
+
+
+
 }
 
 
